@@ -14,5 +14,10 @@
 <key>CFBundleTypeExtensions</key><array><string>docx</string></array>
 <key>CFBundleTypeRole</key><string>Viewer</string>
 <key>LSHandlerRank</key><string>Alternate</string>
+</dict><dict>
+<key>CFBundleTypeName</key><string>PowerPoint PPTX</string>
+<key>CFBundleTypeExtensions</key><array><string>pptx</string></array>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
 </dict></array>
 </dict></plist>

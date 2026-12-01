@@ -11,6 +11,7 @@ Designed for a simple workflow: open a document, read its contents, copy text, a
 ## Features
 
 - **Read DOCX files** in a native AppKit window.
+- **Read PPTX presentations** in two views: **Original** (`⌘1`) shows slides exactly like Finder's Quick Look preview, and **Copyable** (`⌘2`) lays out text boxes, pictures, and tables at their original positions so you can select text and copy images.
 - **Preserve content order** for supported text and inline images (for example: paragraph → image → paragraph).
 - **Copy text** by selecting it and pressing `⌘C`.
 - **Copy embedded images** by clicking an image and pressing `⌘C`, then paste with `⌘V` into another app.
@@ -76,7 +77,7 @@ The script signs a copy of the app with the hardened runtime, submits it with `n
 
 ## Usage
 
-Open the app and press `⌘O` to choose a `.docx` file. Alternatively, select a DOCX in Finder and choose **Open With → Light DOCX Viewer**.
+Open the app and press `⌘O` to choose a `.docx` file. Alternatively, select a DOCX in Finder and choose **Open With → Light DOCX Viewer**. PowerPoint `.pptx` files open the same way, starting in Original view; use the toolbar switch or `⌘2` to change to Copyable view.
 
 To copy text, select the text and press `⌘C`. To copy a picture, click the inline image once and press `⌘C`, then paste it into another application.
 
@@ -92,6 +93,7 @@ This is a **content-oriented reader**, not a layout-faithful Word renderer.
 - Floating images, legacy VML images, text boxes, headers, footers, footnotes, comments, and externally linked images may be missing or out of order.
 - Image copying is intended for images loaded as inline attachments; behavior still needs testing across different DOCX files and destination apps.
 - Some DOCX files may fail to parse or display completely.
+- PPTX Original view is read-only (it is rendered by macOS Quick Look). Copyable view shows text, pictures, and tables only: backgrounds, themes, shape fills, rotation, charts, SmartArt, and speaker notes are not displayed. It uses the deck's fonts when installed (otherwise the system font), so line breaks may differ slightly. Text can be selected within one text box at a time.
 - No automated test suite, notarization, or signed binary is included yet.
 
 ## App icon

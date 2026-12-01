@@ -11,6 +11,7 @@ Conçu pour un usage simple : ouvrir un document, lire son contenu, copier du te
 ## Fonctionnalités
 
 - **Lecture de fichiers DOCX** dans une fenêtre AppKit native.
+- **Lecture de présentations PPTX** en deux vues : **Original** (`⌘1`) affiche les diapositives exactement comme l'aperçu Quick Look du Finder, et **Copyable** (`⌘2`) place zones de texte, images et tableaux à leur position d'origine pour sélectionner le texte et copier les images.
 - **Respect de l'ordre du contenu** pour le texte et les images intégrées pris en charge (par exemple : paragraphe → image → paragraphe).
 - **Copie de texte** : sélectionnez le texte et appuyez sur `⌘C`.
 - **Copie des images intégrées** : cliquez sur une image, appuyez sur `⌘C`, puis collez-la avec `⌘V` dans une autre application.
@@ -76,7 +77,7 @@ Le script signe une copie de l'application avec le Hardened Runtime, la soumet a
 
 ## Utilisation
 
-Ouvrez l'application et appuyez sur `⌘O` pour choisir un fichier `.docx`. Vous pouvez aussi sélectionner un DOCX dans le Finder et choisir **Ouvrir avec → Light DOCX Viewer**.
+Ouvrez l'application et appuyez sur `⌘O` pour choisir un fichier `.docx`. Vous pouvez aussi sélectionner un DOCX dans le Finder et choisir **Ouvrir avec → Light DOCX Viewer**. Les fichiers PowerPoint `.pptx` s'ouvrent de la même manière, en vue Original ; utilisez le sélecteur de la barre d'outils ou `⌘2` pour passer en vue Copyable.
 
 Pour copier du texte, sélectionnez-le et appuyez sur `⌘C`. Pour copier une image, cliquez une fois sur l'image intégrée, appuyez sur `⌘C`, puis collez-la dans une autre application.
 
@@ -92,6 +93,7 @@ Il s'agit d'un **lecteur axé sur le contenu**, et non d'un moteur de rendu fid�
 - Les images flottantes, les anciennes images VML, les zones de texte, les en-têtes, les pieds de page, les notes de bas de page, les commentaires et les images liées en externe peuvent être absents ou mal ordonnés.
 - La copie d'images concerne les images chargées en tant que pièces jointes intégrées ; son comportement doit encore être testé avec différents fichiers DOCX et applications de destination.
 - Certains fichiers DOCX peuvent ne pas être analysés ou ne pas s'afficher entièrement.
+- La vue Original des PPTX est dessinée par Quick Look de macOS et reste en lecture seule. La vue Copyable n'affiche que le texte, les images et les tableaux : arrière-plans, thèmes, remplissages de formes, rotations, graphiques, SmartArt et notes du présentateur ne le sont pas. Elle utilise les polices de la présentation si elles sont installées (sinon la police système), les retours à la ligne peuvent donc différer légèrement. Le texte ne peut être sélectionné que dans une zone de texte à la fois.
 - Aucune suite de tests automatisés, notarisation ou binaire signé n'est encore fourni.
 
 ## Icône de l'application

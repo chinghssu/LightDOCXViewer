@@ -11,6 +11,7 @@ Gedacht für einen einfachen Ablauf: Dokument öffnen, Inhalt lesen, Text kopier
 ## Funktionen
 
 - **DOCX-Dateien lesen** in einem nativen AppKit-Fenster.
+- **PPTX-Präsentationen lesen** in zwei Ansichten: **Original** (`⌘1`) zeigt Folien genau wie die Quick-Look-Vorschau im Finder, **Copyable** (`⌘2`) platziert Textfelder, Bilder und Tabellen an ihrer ursprünglichen Position, sodass Text ausgewählt und Bilder kopiert werden können.
 - **Inhaltsreihenfolge bleibt erhalten** für unterstützten Text und eingebettete Bilder (z. B. Absatz → Bild → Absatz).
 - **Text kopieren**: Text markieren und `⌘C` drücken.
 - **Eingebettete Bilder kopieren**: Bild anklicken, `⌘C` drücken und mit `⌘V` in einer anderen App einfügen.
@@ -76,7 +77,7 @@ Das Skript signiert eine Kopie der App mit Hardened Runtime, reicht sie per `not
 
 ## Verwendung
 
-Öffnen Sie die App und drücken Sie `⌘O`, um eine `.docx`-Datei auszuwählen. Alternativ wählen Sie eine DOCX-Datei im Finder aus und wählen **Öffnen mit → Light DOCX Viewer**.
+Öffnen Sie die App und drücken Sie `⌘O`, um eine `.docx`-Datei auszuwählen. Alternativ wählen Sie eine DOCX-Datei im Finder aus und wählen **Öffnen mit → Light DOCX Viewer**. PowerPoint-Dateien (`.pptx`) lassen sich auf dieselbe Weise öffnen und starten in der Original-Ansicht; mit dem Umschalter in der Symbolleiste oder `⌘2` wechseln Sie zur Copyable-Ansicht.
 
 Um Text zu kopieren, markieren Sie ihn und drücken `⌘C`. Um ein Bild zu kopieren, klicken Sie einmal auf das eingebettete Bild, drücken `⌘C` und fügen es in einer anderen Anwendung ein.
 
@@ -92,6 +93,7 @@ Dies ist ein **inhaltsorientierter Reader**, kein layoutgetreuer Word-Renderer.
 - Frei positionierte Bilder, ältere VML-Bilder, Textfelder, Kopf- und Fußzeilen, Fußnoten, Kommentare und extern verknüpfte Bilder können fehlen oder in falscher Reihenfolge erscheinen.
 - Das Kopieren von Bildern ist für Bilder gedacht, die als eingebettete Anhänge geladen werden; das Verhalten mit verschiedenen DOCX-Dateien und Ziel-Apps muss noch weiter getestet werden.
 - Manche DOCX-Dateien lassen sich möglicherweise nicht parsen oder nicht vollständig anzeigen.
+- Die PPTX-Original-Ansicht wird von macOS Quick Look gezeichnet und ist schreibgeschützt. Die Copyable-Ansicht zeigt nur Text, Bilder und Tabellen: Hintergründe, Designs, Formfüllungen, Drehungen, Diagramme, SmartArt und Sprechernotizen fehlen. Sie verwendet die Schriften der Präsentation, sofern installiert (sonst die Systemschrift), daher können Zeilenumbrüche leicht abweichen. Text lässt sich jeweils nur innerhalb eines Textfelds auswählen.
 - Automatisierte Tests, Notarisierung und signierte Binärdateien sind noch nicht enthalten.
 
 ## App-Symbol
